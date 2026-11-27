@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+int isPrime(int n)
+{
+    int d;
+
+    if (n < 2 || n > 250)
+        return 0;
+
+    for (d = 2; d <= n / d; d++)
+    {
+        if (n % d == 0)
+            return 0;
+    }
+
+    return 1;
+}
+
+int main()
+{
+    int n;
+
+    for (n = 2; n <= 250; n++)
+    {
+        if (isPrime(n))
+        {
+            printf("Smallest prime = %d", n);
+            break;
+        }
+    }
+
+    return 0;
+}
