@@ -1,0 +1,40 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char line[200], tag[30];
+    char *p;
+    int found = 0, len;
+
+    printf("Enter log line: ");
+    fgets(line, sizeof(line), stdin);
+
+    printf("Enter channel tag: ");
+    scanf("%29s", tag);
+
+    len = strlen(tag);
+    p = line;
+
+    while ((p = strstr(p, tag)) != NULL)
+    {
+        if ((p == line ||
+             !isalnum((unsigned char)p[-1])) &&
+            !isalnum((unsigned char)p[len]))
+        {
+            found = 1;
+            break;
+        }
+
+        p++;
+    }
+
+    if (found)
+        printf("Tag found");
+    else
+        printf("Tag not found");
+
+    return 0;
+}
