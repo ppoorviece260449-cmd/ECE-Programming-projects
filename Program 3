@@ -1,0 +1,36 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int a[3][3] = {
+        {10, 20, 30},
+        {40, -1, 60},
+        {0, 10, 20}
+    };
+
+    int i, j, sum, count;
+
+    for (i = 0; i < 3; i++)
+    {
+        sum = 0;
+        count = 0;
+
+        for (j = 0; j < 3; j++)
+        {
+            if (a[i][j] != -1)
+            {
+                sum += a[i][j];
+                count++;
+            }
+        }
+
+        if (count == 0)
+            printf("No valid data\n");
+        else
+            printf("Channel %d total = %d\n",
+                   i + 1, sum);
+    }
+
+    return 0;
+}
